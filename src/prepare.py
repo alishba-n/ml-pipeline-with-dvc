@@ -50,13 +50,13 @@ def main():
     random.seed(params["seed"])
 
     input = sys.argv[1]
-    output_train = os.path.join("data", "prepared", "train.tsv")
-    output_test = os.path.join("data", "prepared", "test.tsv")
+    output_train = os.path.join("data-prepared", "train.tsv")
+    output_test = os.path.join("data-prepared", "test.tsv")
 
-    os.makedirs(os.path.join("data", "prepared"), exist_ok=True)
+    os.makedirs(os.path.join("data-prepared"), exist_ok=True)
 
     input_lines = []
-    with open(input) as fd_in:
+    with open(input, encoding="utf-8") as fd_in:
         input_lines = fd_in.readlines()
 
     fd_out_train = open(output_train, "w", encoding="utf-8")
