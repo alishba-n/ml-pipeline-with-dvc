@@ -1,0 +1,84 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py data/data.xml
+    deps:
+    - path: data/data.xml
+      hash: md5
+      md5: 22a1a2931c8370d3aeedd7183606fd7f
+      size: 14445097
+    - path: src/prepare.py
+      hash: md5
+      md5: 76a53f8829ddf402caf09a2f5ca75f64
+      size: 2318
+    outs:
+    - path: data-prepared/
+      hash: md5
+      md5: c7333f9e0b69161b834e9b4917e4bd9b.dir
+      size: 8447363
+      nfiles: 2
+  featurize:
+    cmd: python src/featurization.py data-prepared/ data-features
+    deps:
+    - path: data-prepared/test.tsv
+      hash: md5
+      md5: 66b9592cfddee69cb564edcc6399a671
+      size: 1710595
+    - path: data-prepared/train.tsv
+      hash: md5
+      md5: 225b0aa7f60e90da312983855b674fa2
+      size: 6736768
+    - path: src/featurization.py
+      hash: md5
+      md5: 0b39b0b9674f4acfc6f86893328ca04a
+      size: 4294
+    outs:
+    - path: data-features/test.pkl
+      hash: md5
+      md5: f52d8fdbbb813b4aee26ba73b4e57ac8
+      size: 309799
+    - path: data-features/train.pkl
+      hash: md5
+      md5: 6381b630c29fe9eaf1340e1126167a94
+      size: 1246491
+  train:
+    cmd: python src/train.py data-features/ models/model.pkl
+    deps:
+    - path: data-features/train.pkl
+      hash: md5
+      md5: 6381b630c29fe9eaf1340e1126167a94
+      size: 1246491
+    - path: src/train.py
+      hash: md5
+      md5: 71c70dbf6257cec4fea955eaf1340660
+      size: 1731
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 198093a4a38e94b58ccf01686ab40d9f
+      size: 1855041
+  evaluate:
+    cmd: python src/evaluate.py models/model.pkl data-features/
+    deps:
+    - path: data-features/test.pkl
+      hash: md5
+      md5: f52d8fdbbb813b4aee26ba73b4e57ac8
+      size: 309799
+    - path: data-features/train.pkl
+      hash: md5
+      md5: 6381b630c29fe9eaf1340e1126167a94
+      size: 1246491
+    - path: models/model.pkl
+      hash: md5
+      md5: 198093a4a38e94b58ccf01686ab40d9f
+      size: 1855041
+    - path: src/evaluate.py
+      hash: md5
+      md5: 2e44cf4e61d12023482041fe34140cb9
+      size: 3412
+    outs:
+    - path: eval/
+      hash: md5
+      md5: 9770016a3b3f809666c7e2c466dad9d1.dir
+      size: 1408337
+      nfiles: 8
